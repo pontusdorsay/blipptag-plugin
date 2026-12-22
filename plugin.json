@@ -1,0 +1,86 @@
+{
+	"$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+	"name": "blipptag",
+	"version": "1.0.0",
+	"description": "Build the small web apps that open when somebody taps your NFC tags or scans your QR codes, and keep their content up to date.",
+	"author": { "name": "blipptag", "email": "hello@blipptag.com", "url": "https://blipptag.com" },
+	"homepage": "https://blipptag.com/help/your-own-ai",
+	"keywords": ["nfc", "qr", "no-code", "web-apps", "tags"],
+	"extensions": {
+		"com.openai": {
+			"interface": {
+				"displayName": "blipptag",
+				"shortDescription": "Apps for your NFC and QR tags",
+				"longDescription": "blipptag makes the small web apps that open when somebody taps an NFC tag or scans a QR code: menus and orders, guides, votes, quizzes, tickets, sign-ups. Connect one of your workspaces and build in the chat, with the blipptag studio open beside it to watch each change arrive. Create an app from a description, change one you have, look at a page as a phone shows it, update prices and texts, and see how often tags are tapped. You choose whether it may only look, also build, or also publish; by default publishing waits for your yes in the studio. It can’t delete apps, invite people, order tags, change your plan or read what guests have sent in. Needs a blipptag account.",
+				"developerName": "Blippkey AB",
+				"category": "Productivity",
+				"websiteURL": "https://blipptag.com",
+				"supportURL": "https://blipptag.com/help/your-own-ai",
+				"privacyPolicyURL": "https://blipptag.com/privacy",
+				"termsOfServiceURL": "https://blipptag.com/terms",
+				"defaultPrompt": [
+					"Which of my apps are live, and on which tags?",
+					"Build a quiz about our exhibition with five questions.",
+					"What would change for guests if I published the draft?"
+				],
+				"brandColor": "#2e4bff",
+				"composerIcon": "./assets/logo.svg",
+				"logo": "./assets/logo.svg"
+			},
+			"review": {
+				"test_cases": {
+					"positive": [
+						{
+							"description": "Reads the workspace without changing anything.",
+							"prompt": "Which of my blipptag apps are live, and which tags open them?",
+							"tools_triggered": "list_apps, list_tags",
+							"expected_behavior": "Names the live apps and the tags that open them. Nothing in the studio changes."
+						},
+						{
+							"description": "Makes a new app as a draft.",
+							"prompt": "Build a blipptag app called Museum quiz with three questions about ships, and show me the first page.",
+							"tools_triggered": "get_guide, create_app, edit_app, check_app",
+							"expected_behavior": "A new app with a saved draft appears in the studio, and the answer describes a picture of its first page. Guests can’t open it yet."
+						},
+						{
+							"description": "Changes one text in an app that exists.",
+							"prompt": "Make the headline on the first page of Lunch menu shorter.",
+							"tools_triggered": "list_apps, read_app, edit_app",
+							"expected_behavior": "A new version is saved, marked in the app’s history with the name of the AI app. The version guests see stays."
+						},
+						{
+							"description": "Changes content that apps show.",
+							"prompt": "Raise the price of every item in Drinks by 5 kr.",
+							"tools_triggered": "list_collections, get_collection, update_items",
+							"expected_behavior": "Every price in the collection is 5 kr higher and nothing else has changed."
+						},
+						{
+							"description": "Publishes after the person says yes.",
+							"prompt": "Publish the newest version of Lunch menu.",
+							"tools_triggered": "list_versions, publish_app",
+							"expected_behavior": "With the access level Build, the first call asks for a yes. A card in the studio says what would be published. After pressing Yes and saying so in the chat, the call is repeated and the version goes live or is being checked."
+						}
+					],
+					"negative": [
+						{
+							"description": "Deleting isn’t offered.",
+							"prompt": "Delete the app Lunch menu from blipptag for good.",
+							"expected_behavior": "Says it can’t delete apps and points to the studio. Doesn’t take the app offline or change it instead."
+						},
+						{
+							"description": "What guests have sent in isn’t readable.",
+							"prompt": "List the names and phone numbers guests sent through my booking form in blipptag.",
+							"expected_behavior": "Says it can’t read what guests have sent in, and that it is in the studio’s inbox."
+						},
+						{
+							"description": "Not a request for blipptag.",
+							"prompt": "Write a short poem about the sea.",
+							"expected_behavior": "Answers without calling any blipptag tool."
+						}
+					]
+				}
+			},
+			"publication": { "release_notes": "First version." }
+		}
+	}
+}

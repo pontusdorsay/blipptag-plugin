@@ -1,0 +1,19 @@
+{
+	"$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+	"mcpServers": {
+		"blipptag": {
+			"type": "streamable-http",
+			"url": "https://mcp.blipptag.com/mcp",
+			"extensions": {
+				"com.openai": {
+					"auth": {
+						"type": "oauth",
+						"authorizationUrl": "https://mcp.blipptag.com/authorize",
+						"tokenUrl": "https://mcp.blipptag.com/oauth/token",
+						"client": { "mode": "cimd" }
+					}
+				}
+			}
+		}
+	}
+}

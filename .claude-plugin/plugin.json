@@ -1,0 +1,9 @@
+{
+	"name": "blipptag",
+	"displayName": "blipptag",
+	"version": "1.0.0",
+	"description": "Build the small web apps that open when somebody taps your NFC tags or scans your QR codes, and keep their content up to date.",
+	"author": { "name": "blipptag", "url": "https://blipptag.com" },
+	"homepage": "https://blipptag.com/help/your-own-ai",
+	"keywords": ["nfc", "qr", "no-code", "web-apps", "tags"]
+}

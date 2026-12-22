@@ -1,0 +1,5 @@
+{
+	"mcpServers": {
+		"blipptag": { "type": "http", "url": "https://mcp.blipptag.com/mcp" }
+	}
+}
