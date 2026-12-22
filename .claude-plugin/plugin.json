@@ -9,7 +9,8 @@
 	"supportUrl": "https://blipptag.com/help/your-own-ai",
 	"privacyPolicyUrl": "https://blipptag.com/privacy",
 	"termsOfServiceUrl": "https://blipptag.com/terms",
+	"repository": "https://github.com/pontusdorsay/blipptag-plugin",
 	"license": "MIT",
-	"icon": "./assets/logo.png",
+	"icon": "./.claude-plugin/icon.png",
 	"keywords": ["nfc", "qr", "no-code", "web-apps", "tags"]
 }
